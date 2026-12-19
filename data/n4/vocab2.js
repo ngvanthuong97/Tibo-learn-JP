@@ -1,5 +1,5 @@
 // Từ vựng Minna no Nihongo II, bài 37–50
-Object.assign(window.LESSON_INFO, {
+Object.assign(LV("n4").info, {
   37: "Thể bị động",
   38: "Danh từ hóa ～の",
   39: "～て (nguyên nhân) · ～ので",
@@ -15,7 +15,7 @@ Object.assign(window.LESSON_INFO, {
   49: "Tôn kính ngữ",
   50: "Khiêm nhường ngữ"
 });
-Object.assign(window.VOCAB, {
+Object.assign(LV("n4").vocab, {
 37: [
  ["褒めます","ほめます","BAO","khen","👍"],
  ["しかります","しかります","","mắng","😠"],

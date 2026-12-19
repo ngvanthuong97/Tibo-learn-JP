@@ -1,6 +1,6 @@
 // Ngữ pháp Minna no Nihongo II, bài 26–36
 // vd: [câu tiếng Nhật, cách đọc, nghĩa]; bt: điền chỗ trống (a = đáp án, o = phương án sai); sx: sắp xếp câu (tu = các ô theo đúng thứ tự, nhieu = ô gây nhiễu)
-window.GRAMMAR = [
+LV("n4").grammar = [
 // ===== BÀI 26 =====
 {id:"26-1",bai:26,mau:"～んです",cautruc:"V/Aい (thể thường) + んです\nAな/N + な + んです",
  nghia:"Giải thích lý do · hỏi để biết rõ · nhấn mạnh",

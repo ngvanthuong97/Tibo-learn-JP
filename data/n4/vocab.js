@@ -1,6 +1,6 @@
 // Từ vựng Minna no Nihongo II, bài 26–36
 // Mỗi dòng: [chữ Hán (hoặc kana nếu không có), cách đọc, âm Hán Việt, nghĩa tiếng Việt, emoji]
-window.LESSON_INFO = {
+LV("n4").info = {
   26: "～んです · nhờ vả lịch sự",
   27: "Thể khả năng · 見える/聞こえる",
   28: "～ながら · ～し、～し",
@@ -13,7 +13,7 @@ window.LESSON_INFO = {
   35: "Thể điều kiện ～ば · ～なら",
   36: "～ように · ～ようになる"
 };
-window.VOCAB = {
+LV("n4").vocab = {
 26: [
  ["診ます","みます","CHẨN","khám (bệnh)","🩺"],
  ["探します","さがします","THÁM","tìm, tìm kiếm","🔍"],

@@ -1,5 +1,5 @@
 // Ngữ pháp Minna no Nihongo II, bài 37–50
-window.GRAMMAR.push(
+LV("n4").grammar.push(
 // ===== BÀI 37 =====
 {id:"37-1",bai:37,mau:"Thể bị động",cautruc:"Nhóm I: い→あれる (かきます→かかれます)\nNhóm II: ます→られます (ほめます→ほめられます)\nNhóm III: きます→こられます, します→されます",
  nghia:"Bị ～, được ～",
