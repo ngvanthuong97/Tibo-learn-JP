@@ -169,3 +169,47 @@ input[type=number]{background:var(--the);color:var(--chu)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:roi 2.2s ease-in forwards}
 @keyframes roi{to{transform:translateY(105vh) rotate(720deg)}}
+/* ----- Hán tự ----- */
+.hvbig{font-size:22px;font-weight:900;color:var(--vang);letter-spacing:1px}
+.kicon{width:58px;height:58px;border-radius:18px;background:var(--tim);color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 0 #5c3370}
+.kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kgrid button{position:relative;background:var(--the);border-radius:14px;padding:8px 2px 6px;border-bottom:3px solid var(--bong);text-align:center}
+.kgrid b{display:block;font-size:28px;line-height:1.15}
+.kgrid small{display:block;font-size:9px;font-weight:800;color:var(--vang);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kgrid .seen{background:var(--kem2)}.kgrid .ok{background:var(--okbg);border-bottom-color:var(--la)}
+.kgrid i{position:absolute;top:1px;right:3px;font-size:10px;font-style:normal}
+.kcard{display:flex;gap:14px;align-items:stretch;background:var(--the);border-radius:22px;padding:14px;border-bottom:5px solid var(--bong)}
+.kbox{width:46%;flex:none;aspect-ratio:1;background:var(--kem);border-radius:16px;position:relative;background-image:linear-gradient(var(--vien) 1px,transparent 1px),linear-gradient(90deg,var(--vien) 1px,transparent 1px);background-size:50% 50%;background-position:center}
+.kside{flex:1;min-width:0}
+.kr{font-size:13px;margin:3px 0;line-height:1.4}.kr span{display:inline-block;min-width:46px;font-size:11px;font-weight:800;color:var(--chu2)}
+svg.ks,svg.tr{width:100%;height:100%;display:block}
+svg.ks path,svg.tr path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.ks .bg path{stroke:var(--vien);stroke-width:4}
+svg.ks .fg path{stroke:var(--chu);stroke-width:4}
+svg.tr .bg path{stroke:var(--vien);stroke-width:5;opacity:.8}
+svg.tr .fg path{stroke:var(--chu);stroke-width:5}
+svg.tr .fg path.hint{stroke:var(--cam)}
+svg.tr .fg path.done{stroke:var(--chu)}
+.tbox{position:relative;width:min(84vw,330px);aspect-ratio:1;margin:6px auto 0;background:var(--the);border-radius:20px;border-bottom:5px solid var(--bong);background-image:linear-gradient(var(--nen2) 1px,transparent 1px),linear-gradient(90deg,var(--nen2) 1px,transparent 1px);background-size:50% 50%;background-position:center;touch-action:none}
+.tbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.shake{animation:lac .35s}
+@keyframes lac{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* ----- Chép chính tả ----- */
+.typed{min-height:56px;margin:14px 0 10px;background:var(--the);border-radius:16px;border:2px solid var(--vien);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;letter-spacing:2px;padding:6px 10px}
+.typed.ok{border-color:var(--la);background:var(--okbg)}.typed.bad{border-color:var(--sai);background:var(--badbg)}
+.kb{background:var(--nen2);border-radius:18px;padding:8px}
+.kbrows{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.kbrows button{font-size:16px;font-weight:700;padding:8px 0;border-radius:9px;background:var(--the);color:var(--chu2)}
+.kbrows .on{background:var(--tim);color:#fff}
+.kbrow{display:flex;gap:6px;margin-top:8px}
+.kbrow button{flex:1;font-size:24px;font-weight:700;padding:10px 0;border-radius:12px;background:var(--the);border-bottom:3px solid var(--bong)}
+.kbrow button:active{transform:translateY(2px)}
+.kbrow.fn button{font-size:17px;color:var(--tim)}
+/* ----- Shadowing ----- */
+.shgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shb{background:var(--the);border-radius:18px;padding:12px 6px;border-bottom:4px solid var(--bong);font-size:28px;text-align:center}
+.shb b{display:block;font-size:13px;margin-top:2px}
+.shb.wide{grid-column:span 2}
+.shb.rec{background:var(--badbg);animation:pulse 1.2s infinite}
+.shb:disabled{opacity:.45}
+.btn.o:disabled{background:var(--the);color:var(--xam);border-color:var(--vien);opacity:.6}
