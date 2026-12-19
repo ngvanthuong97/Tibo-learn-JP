@@ -16,9 +16,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 h1{font-size:24px;font-weight:800;margin:4px 0 10px}
 h2{font-size:15px;font-weight:800;margin:16px 0 8px}
 .muted{color:var(--xam);font-size:12px}
-.hero{position:relative;height:170px;border-radius:22px;overflow:hidden;margin:10px 0 6px;background:#cfe0b8}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.bubble{position:absolute;left:12px;top:12px;background:var(--the);border-radius:16px;padding:7px 12px;font-size:13px;font-weight:700;max-width:62%;box-shadow:0 2px 6px #0002}
+.hero{position:relative;aspect-ratio:1440/760;border-radius:22px;overflow:hidden;margin:10px 0 6px;background:#cfe0b8}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.bubble{position:absolute;left:10px;bottom:10px;background:var(--the);border-radius:16px;padding:7px 12px;font-size:13px;font-weight:700;max-width:44%;font-size:12px;box-shadow:0 2px 6px #0002}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .les{background:var(--the);border-radius:18px;padding:11px;border-bottom:4px solid var(--bong);text-align:left;width:100%}
 .les:active{transform:translateY(2px);border-bottom-width:2px}
