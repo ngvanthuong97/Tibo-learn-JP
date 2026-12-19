@@ -213,3 +213,8 @@ svg.tr .fg path.done{stroke:var(--chu)}
 .shb.rec{background:var(--badbg);animation:pulse 1.2s infinite}
 .shb:disabled{opacity:.45}
 .btn.o:disabled{background:var(--the);color:var(--xam);border-color:var(--vien);opacity:.6}
+/* Đọc hiểu */
+.rdbox{background:var(--the);border:2px solid var(--vien);border-radius:18px;padding:12px 10px;line-height:1.9}
+.rds{display:inline;background:none;border:0;padding:2px 3px;margin:0;font:inherit;font-size:18px;color:inherit;text-align:left;border-radius:8px;cursor:pointer}
+.rds:active{background:var(--selbg)}
+.rdvn{background:var(--nen2);border-radius:14px;padding:12px 14px;margin-bottom:14px;line-height:1.6;font-size:14px;color:var(--chu2)}

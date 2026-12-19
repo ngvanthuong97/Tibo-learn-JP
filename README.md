@@ -4,9 +4,10 @@ App học tiếng Nhật kiểu Duolingo, cài được lên iPhone (PWA), chạ
 
 - **N5** (Minna no Nihongo I, bài 1–25): 977 từ vựng, 101 mẫu ngữ pháp
 - **N4** (Minna no Nihongo II, bài 26–50): 970 từ vựng, 87 mẫu ngữ pháp
-- **Hán tự**: 270 chữ N5–N4, thứ tự nét có hoạt hình, tập viết bằng ngón tay
+- **N3** (Minna Trung cấp I, bài 1–12): 92 mẫu ngữ pháp theo từng bài của sách, 553 từ vựng N3 chọn theo chủ đề (không phải bảng từ của sách), 12 bài đọc hiểu tự viết
+- **Hán tự**: 555 chữ N5–N3, thứ tự nét có hoạt hình, tập viết bằng ngón tay
 - **Luyện nghe**: chép chính tả (bàn phím kana trong app), shadowing ghi âm
-- Sắp tới: N3 (Minna Trung cấp I), thi thử, trò chơi
+- Sắp tới: thi thử JLPT, trò chơi (Lật thẻ trí nhớ, Wisp hứng chữ)
 
 Thứ tự nét chữ Hán lấy từ [KanjiVG](https://kanjivg.tagaini.net) (c) Ulrich Apel, giấy phép CC BY-SA 3.0.
 

@@ -1,9 +1,10 @@
 // Lưu toàn bộ app vào máy để học khi không có mạng.
 // Đổi VERSION mỗi khi cập nhật để iPhone tải bản mới.
-const VERSION = 'tibo-v6';
+const VERSION = 'tibo-v7';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'data/levels.js', 'data/kanji.js', 'data/strokes.js', 'data/n5/vocab.js', 'data/n5/vocab2.js', 'data/n5/grammar.js', 'data/n5/grammar2.js',
   'data/n4/vocab.js', 'data/n4/vocab2.js', 'data/n4/grammar.js', 'data/n4/grammar2.js',
+  'data/n3/vocab.js', 'data/n3/grammar.js', 'data/n3/grammar2.js', 'data/n3/grammar3.js', 'data/n3/reading.js',
   'img/hero.jpg', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png',
   ...['vui','nghi','ngac','hoang','buon','tinh','lo','cuoi'].map(n => `img/tibo_${n}.jpg`),
   ...['gian','doi','buon','ngac','so','toimo','ngu','me','cute'].map(n => `img/wisp_${n}.jpg`)];
