@@ -7,7 +7,9 @@ App học tiếng Nhật kiểu Duolingo, cài được lên iPhone (PWA), chạ
 - **N3** (Minna Trung cấp I, bài 1–12): 92 mẫu ngữ pháp theo từng bài của sách, 553 từ vựng N3 chọn theo chủ đề (không phải bảng từ của sách), 12 bài đọc hiểu tự viết
 - **Hán tự**: 555 chữ N5–N3, thứ tự nét có hoạt hình, tập viết bằng ngón tay
 - **Luyện nghe**: chép chính tả (bàn phím kana trong app), shadowing ghi âm
-- Sắp tới: thi thử JLPT, trò chơi (Lật thẻ trí nhớ, Wisp hứng chữ)
+- **Thi thử JLPT** N5/N4/N3: đề tự soạn mỗi lần một đề, bấm giờ, chấm theo 4 phần (từ vựng – chữ Hán, ngữ pháp, đọc hiểu, nghe)
+- **Trò chơi**: Lật thẻ trí nhớ, Wisp hứng chữ
+- **Nhiệm vụ hằng ngày**: 3 nhiệm vụ mỗi ngày, nhận hạt dẻ 🌰 để nuôi Wisp lớn dần, 15 huy hiệu
 
 Thứ tự nét chữ Hán lấy từ [KanjiVG](https://kanjivg.tagaini.net) (c) Ulrich Apel, giấy phép CC BY-SA 3.0.
 

@@ -218,3 +218,39 @@ svg.tr .fg path.done{stroke:var(--chu)}
 .rds{display:inline;background:none;border:0;padding:2px 3px;margin:0;font:inherit;font-size:18px;color:inherit;text-align:left;border-radius:8px;cursor:pointer}
 .rds:active{background:var(--selbg)}
 .rdvn{background:var(--nen2);border-radius:14px;padding:12px 14px;margin-bottom:14px;line-height:1.6;font-size:14px;color:var(--chu2)}
+/* Trò chơi */
+.tcard.gm{margin-bottom:10px}.tcard.gm .ti{background:var(--kem2)}.tcard.gm .go{background:var(--tim)}
+.gface{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid var(--the);flex:none}
+.mgrid{display:grid;gap:8px;margin-top:14px}.mgrid.c3{grid-template-columns:repeat(3,1fr)}.mgrid.c4{grid-template-columns:repeat(4,1fr)}
+.mcd{position:relative;aspect-ratio:3/4;perspective:600px;padding:0;background:none;border:0}
+.mcd i{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;padding:4px;overflow:hidden;word-break:break-word}
+.mcd .bk{background:var(--tim) url(img/wisp_cute.jpg) center/70% no-repeat;border-bottom:4px solid #5b2f70;background-blend-mode:luminosity}
+.mcd .fr{background:var(--the);border:2px solid var(--vien);transform:rotateY(180deg);font-weight:800;color:var(--chu)}
+.mcd .fr.jp{font-size:22px}.mcd .fr.jp.sm{font-size:15px}.mcd .fr.vn{font-size:13px;line-height:1.25}
+.mcd.up .bk{transform:rotateY(180deg)}.mcd.up .fr{transform:rotateY(360deg)}
+.mcd.ok .fr{background:var(--okbg);border-color:var(--la)}.mcd.no .fr{background:var(--badbg);border-color:var(--sai)}
+.chint{margin:10px 0 8px;background:var(--the);border-radius:16px;padding:10px 12px;text-align:center;font-size:20px;font-weight:800;min-height:58px;border-bottom:4px solid var(--bong)}
+.chint small{display:block;font-size:13px;font-weight:600;color:var(--chu2)}
+.cf{position:relative;height:calc(100vh - 290px);height:calc(100dvh - 290px);min-height:320px;border-radius:20px;overflow:hidden;background:linear-gradient(#cfe6ff,#fdf3e3);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+[data-theme=dark] .cf{background:linear-gradient(#24304a,#3a2d45)}
+.cf::before,.cf::after{content:'';position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #fff8}.cf::before{left:33.33%}.cf::after{left:66.66%}
+.cwave{position:absolute;left:0;right:0;top:0;height:56px;will-change:transform}
+.cb{position:absolute;top:0;width:33.333%;display:flex;justify-content:center}
+.cb{font-size:24px;font-weight:800;color:#3D2D4B}
+.cb::before{content:'';position:absolute;inset:0 8px;background:#fff;border-radius:18px;box-shadow:0 3px 0 #0002;z-index:-1}
+.cb{height:56px;align-items:center;z-index:1}.cb.sm{font-size:16px}
+.cb.hit::before{background:#dff0c8}.cb.miss::before{background:#fbd5c4}
+.cwisp{position:absolute;bottom:10px;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;transition:left .12s;box-shadow:0 3px 8px #0003}
+.cwisp.yay{transform:scale(1.15)}
+.mockt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mockt div{background:var(--the);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--chu2)}.mockt b{display:block;color:var(--chu);font-size:14px}
+.rdmini{text-align:left;font-size:15px;line-height:1.8;max-height:38vh;overflow:auto;background:var(--nen2);border-radius:12px;padding:8px 10px}
+/* Nhiệm vụ, Wisp, huy hiệu */
+.miss{background:var(--the);border-radius:20px;padding:12px 14px;margin-top:10px;border-bottom:4px solid var(--bong)}
+.mrow{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:14px;font-weight:600}
+.mrow i,.wispc i{display:block;height:7px;background:var(--nen2);border-radius:9px;margin-top:4px;overflow:hidden}.mrow u,.wispc u{display:block;height:100%;background:var(--cam);border-radius:9px}
+.mrow.ok u{background:var(--la)}.mrow small{color:var(--chu2);font-weight:700}
+.wispc{display:flex;gap:12px;align-items:center;background:var(--the);border-radius:20px;padding:12px 14px;border-bottom:4px solid var(--bong)}
+.wispc img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.wispc b{display:block;font-size:16px}.wispc small{font-size:12px;color:var(--chu2)}
+.bdg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bdg div{background:var(--nen2);border-radius:14px;padding:8px 2px;text-align:center;font-size:10px;font-weight:700;color:var(--chu2);filter:grayscale(1);opacity:.55}
+.bdg div b{display:block;font-size:24px;margin-bottom:2px}.bdg .ok{background:var(--kem2);filter:none;opacity:1;color:var(--chu)}

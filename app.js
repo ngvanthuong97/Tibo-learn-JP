@@ -56,7 +56,7 @@ function dueItems() {
 }
 function record(id, ok) {
   const s = st(id); s.t = Date.now();
-  if (ok) { s.c++; s.box = Math.min(5, s.box + 1); addXP(10); sched(s); return ''; }
+  if (ok) { s.c++; s.box = Math.min(5, s.box + 1); addXP(10); sched(s); bump('rev'); if (id[0] === 'k') bump('kj'); return ''; }
   s.w++; s.box = 0; sched(s);
   if (S.set.autostar && s.w >= 2 && !S.star[id]) { S.star[id] = Date.now(); return 'star'; }
   return '';
@@ -159,7 +159,7 @@ const stepsDone = bai => stepsOf(bai).filter(([k]) => stepDone(bai, k)).length;
 const crowned = bai => stepDone(bai, 'te');
 function markStep(bai, k) {
   const a = S.step[skey(bai)] || (S.step[skey(bai)] = []);
-  if (!a.includes(k)) { a.push(k); addXP(5); save(); return true; }
+  if (!a.includes(k)) { a.push(k); addXP(5); bump('step'); save(); return true; }
   return false;
 }
 function nextLesson() {
@@ -193,6 +193,7 @@ function Home() {
     ${nx ? `<button class="tcard nx" id="cont"><span class="ti">${stepsOf(nx.bai)[nx.i][1]}</span><div class="f1"><b>Học tiếp: Bài ${bn(nx.bai)}</b><small>Bước ${nx.i + 1}/${stepsOf(nx.bai).length} · ${stepsOf(nx.bai)[nx.i][2]}</small></div><span class="go">▶</span></button>`
       : `<div class="tcard nx"><span class="ti">👑</span><div class="f1"><b>Xong cả ${LVL.name} rồi!</b><small>Ôn tập đều để nhớ lâu nhé</small></div></div>`}
   </div>
+  ${missionsCard()}
   <h2>Lộ trình ${LVL.name} · ${LVL.book}</h2>
   <div class="path">${path.join('')}</div>`);
   bindLevel(Home);
@@ -375,7 +376,7 @@ function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } 
 function Session(qs, title, back, opt = {}) {
   if (!qs.length) return toast('Chưa có câu hỏi nào trong phạm vi này');
   SS = { qs: qs.slice(), i: 0, total: qs.length, right: 0, wrong: [], combo: 0, title, back, opt, exam: !!opt.exam, start: Date.now(), xp0: S.xp[today()] || 0, requeued: new Set(), answered: 0 };
-  if (SS.exam) { SS.deadline = Date.now() + qs.length * 40000; stopTimer(); timerId = setInterval(tick, 1000); }
+  if (SS.exam) { SS.deadline = Date.now() + (opt.secs || qs.length * 40) * 1000; stopTimer(); timerId = setInterval(tick, 1000); }
   showQ();
 }
 function tick() {
@@ -450,6 +451,7 @@ function answer(q, ok, rightText) {
   const firstTry = !SS.requeued.has(q);
   const r = q.norec ? '' : record(q.id, ok); save();
   if (firstTry) SS.answered++;
+  if (q.sec && firstTry) { const o = SS.sec || (SS.sec = {}); o[q.sec] = (o[q.sec] || 0) + (ok ? 1 : 0); }
   if (ok) { if (firstTry) SS.right++; SS.combo++; }
   else { SS.combo = 0; if (firstTry && q.item && !SS.wrong.includes(q.item)) SS.wrong.push(q.item); if (!SS.exam && !SS.opt.noRequeue && !SS.requeued.has(q)) { SS.requeued.add(q); SS.qs.push(q); } }
   if (SS.exam) { SS.i++; return showQ(); }
@@ -535,7 +537,10 @@ function QuizSetup() {
   <button class="btn" id="go">BẮT ĐẦU QUIZ</button>
   <h2 style="margin-top:24px">🎧 Luyện nghe (theo các bài đã chọn)</h2>
   <div class="row" style="gap:8px"><button class="btn o f1" id="dict">✍️ Chép chính tả</button><button class="btn o f1" id="shad">🎙️ Shadowing</button></div>
-  <div class="soonbox">🎮 Trò chơi <b>Lật thẻ trí nhớ</b> và <b>Wisp hứng chữ</b> sẽ có ở bản sau.</div>`);
+  <h2 style="margin-top:24px">🎮 Trò chơi & thi thử</h2>
+  <button class="tcard gm" id="g-mem"><span class="ti">🃏</span><div class="f1"><b>Lật thẻ trí nhớ</b><small>Ghép cặp từ – nghĩa, Hán tự – âm Hán Việt</small></div><span class="go">▶</span></button>
+  <button class="tcard gm" id="g-catch"><span class="ti">🧚</span><div class="f1"><b>Wisp hứng chữ</b><small>Di chuyển Wisp để hứng đúng chữ đang rơi</small></div><span class="go">▶</span></button>
+  <button class="tcard gm" id="g-mock"><span class="ti">📝</span><div class="f1"><b>Thi thử JLPT ${LVL.name}</b><small>Đề tự soạn, bấm giờ, chấm điểm theo phần</small></div><span class="go">▶</span></button>`);
   bindLevel(QuizSetup);
   on('[data-l]', el => { const b = +el.dataset.l; QZ.sel.has(b) ? QZ.sel.delete(b) : QZ.sel.add(b); QuizSetup(); });
   on('[data-q]', el => { const v = el.dataset.q; if (v === 'all') LESSONS.forEach(b => QZ.sel.add(b)); else if (v === 'none') QZ.sel.clear(); else { const [a, b] = v.split('-').map(Number); QZ.sel.clear(); for (let i = a; i <= b; i++) QZ.sel.add(i); } QuizSetup(); });
@@ -544,6 +549,9 @@ function QuizSetup() {
   $('#go').onclick = () => startQuiz(pool);
   $('#dict').onclick = () => Dictation(V.filter(v => QZ.sel.has(v.bai)));
   $('#shad').onclick = () => Shadowing(G.filter(g => QZ.sel.has(g.bai)));
+  $('#g-mem').onclick = () => MemorySetup();
+  $('#g-catch').onclick = () => CatchSetup();
+  $('#g-mock').onclick = () => MockHome();
 }
 function quizPool() {
   let items = [];
@@ -559,8 +567,8 @@ function startQuiz(pool) {
   const items = (QZ.src === 'weak' ? pool.slice(0, QZ.n * 2) : shuffle(pool)).slice(0, QZ.n);
   const vpool = V.filter(v => QZ.sel.has(v.bai));
   const qs = shuffle(items.map(x => qOf(x, vpool)));
-  const lab = [...QZ.sel].sort((a, b) => a - b); const name = lab.length > 2 && lab[lab.length - 1] - lab[0] === lab.length - 1 ? `${lab[0]}–${lab[lab.length - 1]}` : lab.join(', ');
-  Session(qs, `Quiz ${LVL.name} bài ${bn(name)}`, () => go('quiz'), { exam: QZ.exam });
+  const lab = [...QZ.sel].sort((a, b) => a - b); const name = lab.length > 2 && lab[lab.length - 1] - lab[0] === lab.length - 1 ? `${bn(lab[0])}–${bn(lab[lab.length - 1])}` : lab.map(bn).join(', ');
+  Session(qs, `Quiz ${LVL.name} bài ${name}`, () => go('quiz'), { exam: QZ.exam });
 }
 
 // ---------- Sổ tay (mục sao) ----------
@@ -598,6 +606,7 @@ function Progress() {
   view(`<div class="row sp">${levelBar()}</div><div class="row sp" style="margin-top:12px"><h1 style="margin:0">👤 Tiến độ ${LVL.name}</h1><button class="pill" id="toset" style="font-size:15px;padding:8px 12px">⚙️ Cài đặt</button></div>
   <div class="stats"><div><b>${lv}</b>/ ${V.length} từ thuộc</div><div><b>${lk}</b>/ ${K.length} chữ Hán</div><div><b>${lg}</b>/ ${G.length} ngữ pháp</div></div>
   <div class="stats"><div><b>🔥${streak()}</b>ngày liền</div><div><b>👑${crowns}</b>/ ${LESSONS.length} bài xong</div><div><b>${dueT}</b>cần ôn hôm nay</div></div><div class="muted" style="margin:-6px 0 4px">Ngày mai đến hạn: ${dueM} mục</div>
+  ${rewardsHTML()}
   <h2>Độ nhớ (hộp ôn tập 0 → 5)</h2>
   <div class="boxes">${boxes.map((n, b) => `<div><i style="height:${Math.round(n / Math.max(1, ...boxes) * 60)}px"></i><b>${n}</b>${b === 0 ? 'mới/sai' : b === 5 ? 'rất chắc' : 'hộp ' + b}</div>`).join('')}</div>
   <h2>XP 7 ngày qua · tổng ${totalXP} XP</h2>
@@ -875,5 +884,4 @@ function Shadowing(gs) {
   const stopRec = () => { if (rec && rec.state !== 'inactive') rec.stop(); };
   draw();
 }
-
-go('home');
+// Mở app: go('home') được gọi ở cuối games.js (sau khi nạp xong trò chơi và nhiệm vụ)
