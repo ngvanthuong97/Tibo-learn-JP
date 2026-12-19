@@ -1,11 +1,11 @@
 // Lưu toàn bộ app vào máy để học khi không có mạng.
 // Đổi VERSION mỗi khi cập nhật để iPhone tải bản mới.
-const VERSION = 'tibo-v3';
+const VERSION = 'tibo-v4';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'data/n4/vocab.js', 'data/n4/vocab2.js', 'data/n4/grammar.js', 'data/n4/grammar2.js',
   'img/hero.jpg', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png',
   ...['vui','nghi','ngac','hoang','buon','tinh','lo','cuoi'].map(n => `img/tibo_${n}.jpg`),
-  ...['gian','doi','buon','ngac','so','toimo','ngu','me'].map(n => `img/wisp_${n}.jpg`)];
+  ...['gian','doi','buon','ngac','so','toimo','ngu','me','cute'].map(n => `img/wisp_${n}.jpg`)];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

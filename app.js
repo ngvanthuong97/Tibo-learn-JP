@@ -303,7 +303,7 @@ function Result() {
   stopTimer();
   const score = pct(SS.right, SS.total), xp = (S.xp[today()] || 0) - SS.xp0, secs = Math.round((Date.now() - SS.start) / 1000);
   S.hist.unshift({ t: Date.now(), title: SS.title, score, n: SS.total }); S.hist = S.hist.slice(0, 50); save();
-  const [f1, f2, msg] = score >= 90 ? ['tibo_cuoi', 'wisp_me', 'やったね! Xuất sắc!'] : score >= 60 ? ['tibo_tinh', 'wisp_toimo', 'Gần được rồi! Ôn thêm chút nữa nhé'] : ['tibo_lo', 'wisp_so', 'Không sao, mình ôn lại nhé!'];
+  const [f1, f2, msg] = score >= 90 ? ['tibo_cuoi', 'wisp_me', 'やったね! Xuất sắc!'] : score >= 60 ? ['tibo_tinh', 'wisp_cute', 'Gần được rồi! Ôn thêm chút nữa nhé'] : ['tibo_lo', 'wisp_so', 'Không sao, mình ôn lại nhé!'];
   view(`<div class="res"><div style="font-size:16px;font-weight:800;color:var(--camdam)">Hoàn thành: ${esc(SS.title)}</div>
   <div class="duo"><img src="${IMG(f1)}"><img src="${IMG(f2)}"></div>
   <div class="big" style="color:${score >= 60 ? 'var(--ladam)' : 'var(--sai)'}">${score}%</div><div style="font-size:14px;font-weight:700">${SS.right}/${SS.total} câu đúng ngay lần đầu · ${msg}</div></div>
@@ -352,7 +352,7 @@ const QZ = { sel: new Set([26]), what: 'both', src: 'all', n: 20, exam: false };
 function QuizSetup() {
   const pool = quizPool();
   const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-k="${k}" data-v="${v}" class="${String(QZ[k]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-  view(`<div class="row" style="gap:12px;margin:4px 0 6px"><img src="${IMG('wisp_toimo')}" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff"><div><h1 style="margin:0">Quiz tổng hợp</h1><div class="muted">Đã chọn ${QZ.sel.size} bài · có ${pool.length} mục để hỏi</div></div></div>
+  view(`<div class="row" style="gap:12px;margin:4px 0 6px"><img src="${IMG('wisp_cute')}" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #fff"><div><h1 style="margin:0">Quiz tổng hợp</h1><div class="muted">Đã chọn ${QZ.sel.size} bài · có ${pool.length} mục để hỏi</div></div></div>
   <h2>Chọn bài</h2>
   <div class="quick"><button data-q="all">Tất cả</button><button data-q="none">Bỏ chọn</button>${[[26, 30], [31, 35], [36, 40], [41, 45], [46, 50]].map(([a, b]) => `<button data-q="${a}-${b}">${a}–${b}</button>`).join('')}</div>
   <div class="lgrid">${LESSONS.map(b => `<button data-l="${b}" class="${QZ.sel.has(b) ? 'on' : ''}">${b}</button>`).join('')}</div>
