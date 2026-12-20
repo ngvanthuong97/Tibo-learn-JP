@@ -281,12 +281,15 @@ function LessonRef(bai, t) {
 
 // Furigana cho câu tiếng Nhật: gắn cách đọc cho các từ có chữ Hán tìm được trong kho từ vựng
 let FURI = null;
+// Cách đọc theo ngữ cảnh, ưu tiên hơn kho từ (tránh đọc sai như 十分以内 → じゅうぶん)
+const FURI_FIX = { '十分以内': 'じっぷんいない', '三か月': 'さんかげつ', '日本人': 'にほんじん', '風邪': 'かぜ', '間違え': 'まちがえ', '間に合': 'まにあ', '帰国': 'きこく', '手伝': 'てつだ', '一本': 'いっぽん', '三百年': 'さんびゃくねん', '下がっ': 'さがっ', '曲がっ': 'まがっ', '話す': 'はなす', '話せ': 'はなせ', '年上': 'としうえ', '十日': 'とおか', '三日間': 'みっかかん', '防災用品': 'ぼうさいようひん', '何度': 'なんど', '客様': 'きゃくさま', '待合室': 'まちあいしつ', '次の日': 'つぎのひ', '以内': 'いない' };
+const KJ = /[\u4e00-\u9fff]/;
 function furi(t) {
-  if (!FURI) { const m = new Map(); ALLV.forEach(v => { if (/[\u4e00-\u9fff]/.test(v.k) && !/[～〜\s（(]/.test(v.k) && v.k !== v.r && !m.has(v.k)) m.set(v.k, v.r.replace(/[～\s]/g, '')); }); FURI = { m, max: Math.max(...[...m.keys()].map(k => k.length)) }; }
+  if (!FURI) { const m = new Map(); ALLV.forEach(v => { if (/[\u4e00-\u9fff]/.test(v.k) && !/[～〜\s（(]/.test(v.k) && v.k !== v.r && !m.has(v.k)) m.set(v.k, v.r.replace(/[～\s]/g, '')); }); Object.entries(FURI_FIX).forEach(([k, r]) => m.set(k, r)); FURI = { m, max: Math.max(...[...m.keys()].map(k => k.length)) }; }
   let out = '', i = 0;
   while (i < t.length) {
     let hit = 0;
-    if (/[\u4e00-\u9fff]/.test(t[i])) for (let L = Math.min(FURI.max, t.length - i); L >= 1; L--) { const w = t.substr(i, L); if (FURI.m.has(w)) { out += `<ruby>${esc(w)}<rt>${esc(FURI.m.get(w))}</rt></ruby>`; hit = L; break; } }
+    if (/[\u4e00-\u9fff]/.test(t[i])) for (let L = Math.min(FURI.max, t.length - i); L >= 1; L--) { const w = t.substr(i, L); if (L === 1 && (KJ.test(t[i - 1] || '') || KJ.test(t[i + 1] || ''))) continue; if (FURI.m.has(w)) { out += `<ruby>${esc(w)}<rt>${esc(FURI.m.get(w))}</rt></ruby>`; hit = L; break; } }
     if (!hit) { out += esc(t[i]); i++; } else i += hit;
   }
   return out;
