@@ -164,7 +164,7 @@ function mockQs() {
   const rbs = Object.keys(READ || {});
   if (rbs.length) {
     const b = pick(rbs), r = READ[b];
-    r.q.forEach((x, i) => { const opts = shuffle([x.a, ...x.o]); qs.push({ kind: 'mc', id: `r${S.lv}-${b}-${i}`, norec: true, sec: 'dh', q: `Đọc đoạn văn và trả lời (${i + 1}/${r.q.length})`, prompt: `<div class="rdmini">${r.jp.map(esc).join('')}</div><div class="jp" style="margin-top:10px">${esc(x.q)}</div>`, opts: opts.map(esc), ans: opts.indexOf(x.a), explain: x.a }); });
+    r.q.forEach((x, i) => { const opts = shuffle([x.a, ...x.o]); qs.push({ kind: 'mc', id: `r${S.lv}-${b}-${i}`, norec: true, sec: 'dh', q: `Đọc đoạn văn và trả lời (${i + 1}/${r.q.length})`, prompt: `<div class="rdmini">${r.jp.map(x => S.set.reading ? furi(x) : esc(x)).join('')}</div><div class="jp" style="margin-top:10px">${esc(x.q)}</div>`, opts: opts.map(esc), ans: opts.indexOf(x.a), explain: x.a }); });
   }
   const exs = G.flatMap(g => g.vd.map(e => ({ g, e }))), allM = exs.map(x => x.e[2]);
   shuffle(exs).slice(0, rbs.length ? 2 : 5).forEach(({ g, e }) => {

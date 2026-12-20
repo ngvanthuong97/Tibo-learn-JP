@@ -1,6 +1,6 @@
 // Lưu toàn bộ app vào máy để học khi không có mạng.
 // Đổi VERSION mỗi khi cập nhật để iPhone tải bản mới.
-const VERSION = 'tibo-v11';
+const VERSION = 'tibo-v12';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'games.js', 'manifest.json',
   'data/levels.js', 'data/kanji.js', 'data/strokes.js', 'data/n5/vocab.js', 'data/n5/vocab2.js', 'data/n5/grammar.js', 'data/n5/grammar2.js',
   'data/n4/vocab.js', 'data/n4/vocab2.js', 'data/n4/grammar.js', 'data/n4/grammar2.js',
