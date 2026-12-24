@@ -9,9 +9,9 @@ function gamePool(kind, min) {
   const ok = kind === 'kr' ? (v => v.k !== v.r && v.k.length <= 5) : (v => v.m.length <= 18 && v.k.length <= 6);
   const a = V.filter(v => sel(v) && ok(v)); return a.length >= min ? a : V.filter(ok);
 }
-function uniqBy(list, key, n) { const seen = new Set(), out = []; for (const x of shuffle(list)) { const k = key(x); if (!seen.has(k)) { seen.add(k); out.push(x); if (out.length >= n) break; } } return out; }
 const MODES = { vm: ['Từ ↔ Nghĩa', 'v'], kr: ['Chữ Hán ↔ Cách đọc', 'kr'], kh: ['Hán tự ↔ Âm Hán Việt', 'k'] };
-const fmtT = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// Phần gợi ý của mỗi kiểu chơi: nghĩa, cách đọc, âm Hán Việt
+const GKEY = { vm: x => x.m, kr: x => x.r, kh: x => x.hv };
 
 // ---------- Lật thẻ trí nhớ ----------
 const MEM = { mode: 'vm', n: 6 };
@@ -29,11 +29,10 @@ function MemorySetup() {
   $('#go').onclick = Memory;
 }
 function Memory() {
-  const mode = MEM.mode, n = MEM.n, pool = gamePool(MODES[mode][1], n);
-  const key = mode === 'vm' ? (x => x.m) : mode === 'kr' ? (x => x.r) : (x => x.hv);
-  const items = uniqBy(pool, key, n);
+  const mode = MEM.mode, n = MEM.n, pool = gamePool(MODES[mode][1], n), key = GKEY[mode];
+  const items = distract(pool, n, key);
   if (items.length < n) return toast('Chưa đủ từ để chơi, hãy chọn thêm bài ở tab Luyện');
-  const face = (x, side) => side === 0 ? { t: mode === 'kh' ? x.c : x.k, cls: 'jp' } : { t: mode === 'vm' ? x.m : mode === 'kr' ? x.r : x.hv, cls: mode === 'kr' ? 'jp' : 'vn' };
+  const face = (x, side) => side === 0 ? { t: mode === 'kh' ? x.c : x.k, cls: 'jp' } : { t: key(x), cls: mode === 'kr' ? 'jp' : 'vn' };
   const cards = shuffle(items.flatMap((x, i) => [0, 1].map(side => ({ i, side, ...face(x, side) }))));
   let open = [], done = 0, moves = 0, lock = false; const t0 = Date.now();
   view(`<div class="top"><button class="x" id="quit">✕</button><div class="prog"><i id="mp" style="width:0%"></i></div><span class="pill" id="mv">0 lượt</span></div>
@@ -63,7 +62,7 @@ function memEnd(moves, secs, n, mode, items) {
   <div class="big">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><div style="font-size:14px;font-weight:700">${moves} lượt · ${fmtT(secs)}${rec ? ' · 🏆 Kỷ lục mới!' : ''}</div></div>
   <h2>Các cặp vừa ghép</h2>${items.map(x => x.c ? kItem(x) : vItem(x)).join('')}
   <div class="spacer"></div><div class="dock"><div class="row"><button class="btn o f1" id="menu">Đổi kiểu</button><button class="btn g f1" id="again">CHƠI LẠI</button></div></div>`, true);
-  bindVItems(() => { }); on('[data-kc]', el => KCard(el.dataset.kc, () => memEnd(moves, secs, n, mode, items)));
+  bindVItems(); on('[data-kc]', el => KCard(el.dataset.kc, () => memEnd(moves, secs, n, mode, items)));
   $('#menu').onclick = MemorySetup; $('#again').onclick = Memory;
 }
 
@@ -81,12 +80,11 @@ function CatchSetup() {
   $('#go').onclick = Catch;
 }
 function Catch() {
-  const mode = CT.mode, pool = gamePool(MODES[mode][1], 6);
-  const key = mode === 'vm' ? (x => x.m) : mode === 'kr' ? (x => x.r) : (x => x.hv);
-  if (uniqBy(pool, key, 6).length < 4) return toast('Chưa đủ từ để chơi, hãy chọn thêm bài ở tab Luyện');
+  const mode = CT.mode, pool = gamePool(MODES[mode][1], 6), key = GKEY[mode];
+  if (distract(pool, 6, key).length < 4) return toast('Chưa đủ từ để chơi, hãy chọn thêm bài ở tab Luyện');
   const hint = x => mode === 'vm' ? `${x.e || ''} ${esc(x.m)}` : mode === 'kr' ? esc(x.r) : `${esc(x.hv)}<small>${esc(x.m)}</small>`;
   const label = x => esc(mode === 'kh' ? x.c : x.k);
-  let lane = 1, hearts = 3, score = 0, combo = 0, speed = 60, wave = null, last = 0, over = false, pauseT = 0;
+  let lane = 1, hearts = 3, score = 0, speed = 60, wave = null, last = 0, over = false, pauseT = 0;
   const missed = [];
   view(`<div class="top"><button class="x" id="quit">✕</button><span class="pill" id="ch">❤️❤️❤️</span><span class="pill" id="cs">0 chữ</span></div>
   <div class="chint" id="hint"></div>
@@ -111,15 +109,15 @@ function Catch() {
     <div class="big">${score}</div><div style="font-size:14px;font-weight:700">chữ hứng đúng${rec ? ' · 🏆 Kỷ lục mới!' : ` · Kỷ lục: ${best}`}</div></div>
     ${missed.length ? `<h2>Chữ bị lỡ</h2>${missed.map(x => x.c ? kItem(x) : vItem(x)).join('')}` : ''}
     <div class="spacer"></div><div class="dock"><div class="row"><button class="btn o f1" id="menu">Đổi kiểu</button><button class="btn g f1" id="again">CHƠI LẠI</button></div></div>`, true);
-    bindVItems(() => { }); on('[data-kc]', el => KCard(el.dataset.kc, CatchSetup));
+    bindVItems(); on('[data-kc]', el => KCard(el.dataset.kc, CatchSetup));
     $('#menu').onclick = CatchSetup; $('#again').onclick = Catch;
   };
   const judge = () => {
     const ok = lane === wave.ans, x = wave.right, el = cw.children[wave.ans];
     el.classList.add('hit'); if (!ok && cw.children[lane]) cw.children[lane].classList.add('miss');
     beep(ok);
-    if (ok) { score++; combo++; speed = Math.min(190, speed + 6); speak(mode === 'kh' ? kunSay(x) || x.c : x.r); $('#cs').textContent = `${score} chữ`; wisp.classList.add('yay'); }
-    else { hearts--; combo = 0; if (!missed.includes(x)) missed.push(x); $('#ch').textContent = '❤️'.repeat(hearts) + '🤍'.repeat(3 - hearts); cf.classList.add('shake'); }
+    if (ok) { score++; speed = Math.min(190, speed + 6); speak(mode === 'kh' ? kunSay(x) || x.c : x.r); $('#cs').textContent = `${score} chữ`; wisp.classList.add('yay'); }
+    else { hearts--; if (!missed.includes(x)) missed.push(x); $('#ch').textContent = '❤️'.repeat(hearts) + '🤍'.repeat(3 - hearts); cf.classList.add('shake'); }
     if (S.s[x.id] || !ok) record(x.id, ok);
     pauseT = ok ? 450 : 1300; wave = null;
     setTimeout(() => { wisp.classList.remove('yay'); cf.classList.remove('shake'); }, 400);
@@ -152,8 +150,8 @@ function mockQs() {
   // Từ vựng – chữ Hán: đọc chữ Hán, viết chữ Hán từ cách đọc, chọn nghĩa, chọn từ hợp nghĩa
   shuffle(kw).slice(0, 4).forEach(v => qs.push(tag({ ...vocabQ(v, kw, 'k2r'), q: 'Chọn cách đọc của từ' }, 'tv')));
   shuffle(kw).slice(0, 4).forEach(v => {
-    const sameLen = kw.filter(x => x.k.length === v.k.length), wr = distract(sameLen.length >= 4 ? sameLen : kw, 3, x => x.k, v.k), opts = shuffle([v, ...wr]);
-    qs.push({ kind: 'mc', id: v.id, item: v, sec: 'tv', q: 'Chọn cách viết bằng chữ Hán', prompt: `<div class="kanji s">${esc(v.r)}</div><div class="muted">${esc(v.m)}</div>`, opts: opts.map(x => esc(x.k)), ans: opts.indexOf(v), say: v.r, force: true });
+    const sameLen = kw.filter(x => x.k.length === v.k.length), wr = distract(sameLen.length >= 4 ? sameLen : kw, 3, x => x.k, v.k);
+    qs.push({ kind: 'mc', id: v.id, item: v, sec: 'tv', q: 'Chọn cách viết bằng chữ Hán', prompt: `<div class="kanji s">${esc(v.r)}</div><div class="muted">${esc(v.m)}</div>`, ...choices(v, wr, x => esc(x.k)), say: v.r, force: true });
   });
   shuffle(V).slice(0, 4).forEach(v => qs.push(tag(vocabQ(v, V, 'k2m'), 'tv')));
   // Ngữ pháp: điền vào chỗ trống + sắp xếp câu
@@ -164,15 +162,15 @@ function mockQs() {
   const rbs = Object.keys(READ || {});
   if (rbs.length) {
     const b = pick(rbs), r = READ[b];
-    r.q.forEach((x, i) => { const opts = shuffle([x.a, ...x.o]); qs.push({ kind: 'mc', id: `r${S.lv}-${b}-${i}`, norec: true, sec: 'dh', q: `Đọc đoạn văn và trả lời (${i + 1}/${r.q.length})`, prompt: `<div class="rdmini">${r.jp.map(x => S.set.reading ? furi(x) : esc(x)).join('')}</div><div class="jp" style="margin-top:10px">${esc(x.q)}</div>`, opts: opts.map(esc), ans: opts.indexOf(x.a), explain: x.a }); });
+    r.q.forEach((x, i) => qs.push({ kind: 'mc', id: `r${S.lv}-${b}-${i}`, norec: true, sec: 'dh', q: `Đọc đoạn văn và trả lời (${i + 1}/${r.q.length})`, prompt: `<div class="rdmini">${r.jp.map(x => S.set.reading ? furi(x) : esc(x)).join('')}</div><div class="jp" style="margin-top:10px">${esc(x.q)}</div>`, ...choices(x.a, x.o, esc), explain: x.a }));
   }
   const exs = G.flatMap(g => g.vd.map(e => ({ g, e }))), allM = exs.map(x => x.e[2]);
   shuffle(exs).slice(0, rbs.length ? 2 : 5).forEach(({ g, e }) => {
-    const opts = shuffle([e[2], ...distract(allM.map(m => ({ m })), 3, x => x.m, e[2]).map(x => x.m)]);
-    qs.push({ kind: 'mc', id: g.id, item: g, sec: 'dh', q: 'Câu này có nghĩa là gì?', prompt: `<div class="jp">${esc(e[0])}</div>`, opts: opts.map(esc), ans: opts.indexOf(e[2]), say: e[0], force: true, explain: `${g.mau}: ${g.nghia}` });
+    const wrong = distract(allM.map(m => ({ m })), 3, x => x.m, e[2]).map(x => x.m);
+    qs.push({ kind: 'mc', id: g.id, item: g, sec: 'dh', q: 'Câu này có nghĩa là gì?', prompt: `<div class="jp">${esc(e[0])}</div>`, ...choices(e[2], wrong, esc), say: e[0], force: true, explain: `${g.mau}: ${g.nghia}` });
   });
   // Nghe
-  if ('speechSynthesis' in window) listenQs(shuffle(V).slice(0, 12), shuffle(G).slice(0, 6)).slice(0, 5).forEach(q => qs.push({ ...q, sec: 'ng' }));
+  if (hasTTS) listenQs(shuffle(V).slice(0, 12), shuffle(G).slice(0, 6)).slice(0, 5).forEach(q => qs.push({ ...q, sec: 'ng' }));
   return qs;
 }
 function MockHome() {
@@ -246,4 +244,4 @@ function rewardsHTML() {
 }
 
 // Mở app
-go('home');
+boot();
