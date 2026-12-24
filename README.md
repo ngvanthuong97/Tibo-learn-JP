@@ -21,6 +21,8 @@ Mở bằng Safari trên iPhone → Chia sẻ → **Thêm vào MH chính**.
 
 Cấu trúc:
 - `index.html`, `app.js`, `style.css` — giao diện và logic
-- `data/levels.js` — kho dữ liệu theo cấp; `data/n5/`, `data/n4/` — từ vựng (`vocab*.js`) và ngữ pháp (`grammar*.js`)
+- `data/levels.js` — kho dữ liệu theo cấp và phần tải khi cần; `data/n5/`, `data/n4/`, `data/n3/` — từ vựng (`vocab*.js`), ngữ pháp (`grammar*.js`), bài đọc (`reading.js`)
+  - Từ vựng và Hán tự nạp đủ 3 cấp khi mở app; ngữ pháp và bài đọc chỉ nạp cấp đang học; `data/strokes.js` nạp khi mở chữ Hán
+  - Thêm file ngữ pháp mới: khai báo trong `LAZY` (`data/levels.js`) và `FILES` (`sw.js`); đổi số mẫu thì sửa `ng` trong `LEVELS` (`app.js`)
 - `img/` — hình Tibo & Wisp
-- `sw.js` — lưu offline (đổi `VERSION` mỗi lần cập nhật)
+- `sw.js` — lưu offline. Đổi `VERSION` mỗi lần cập nhật code hoặc bài học; chỉ đổi `STATIC` khi thay hình hoặc `strokes.js`

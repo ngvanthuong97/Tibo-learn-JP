@@ -1,6 +1,6 @@
 // Ngữ pháp Minna no Nihongo II, bài 26–36
 // vd: [câu tiếng Nhật, cách đọc, nghĩa]; bt: điền chỗ trống (a = đáp án, o = phương án sai); sx: sắp xếp câu (tu = các ô theo đúng thứ tự, nhieu = ô gây nhiễu)
-LV("n4").grammar = [
+LV("n4").grammar.push(
 // ===== BÀI 26 =====
 {id:"26-1",bai:26,mau:"～んです",cautruc:"V/Aい (thể thường) + んです\nAな/N + な + んです",
  nghia:"Giải thích lý do · hỏi để biết rõ · nhấn mạnh",
@@ -322,4 +322,4 @@ LV("n4").grammar = [
  bt:[{q:"健康のために、野菜を食べる＿＿しています。",a:"ように",o:["ことに","ために","とおりに"],vn:"Vì sức khỏe, tôi cố gắng ăn rau."},
      {q:"夜遅くまでゲームをしない＿＿ください。",a:"ようにして",o:["ようになって","ことにして","ようにいて"],vn:"Hãy cố gắng đừng chơi game đến khuya."}],
  sx:[{vn:"Tôi cố gắng ngủ trước 11 giờ.",tu:["11時までに","寝る","ように","しています"],nhieu:["なりました"]}]}
-];
+);
